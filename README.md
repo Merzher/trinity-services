@@ -24,24 +24,29 @@ bypass contract authorization.
 
 ### Technology
 
-NestJS, TypeScript, PostgreSQL, Prisma or TypeORM, Stellar SDK, a
+NestJS, TypeScript, npm, PostgreSQL, Prisma or TypeORM, Stellar SDK, a
 background job queue, OpenAPI/Swagger, structured logging, and an AI
 provider adapter.
 
 ### Prerequisites
 
-Node.js LTS, package manager, Git, Docker, PostgreSQL, Stellar Testnet
+Node.js LTS, npm, Git, Docker, PostgreSQL, Stellar Testnet
 access, and credentials for any optional AI provider. A queue service
 such as Redis may be introduced when background jobs are implemented.
 
 ### Local setup
 
 ``` bash
-npm i -g @nestjs/cli
-nest new trinity-services
-cd trinity-services
+npm ci
 npm run start:dev
 ```
+
+The NestJS development server listens on port `3000` by default; set
+`PORT` to use a different port. The starter `GET /` endpoint returns
+`Hello World!`.
+
+Run `npm run build` to compile the application, `npm test` for unit tests,
+and `npm run test:e2e` for API end-to-end tests.
 
 Add the database adapter, Stellar SDK, validation, authentication,
 queue, and observability dependencies as architecture decisions are
